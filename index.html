@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vihanga Anush · Full-stack developer</title>
-  <meta name="description" content="Vihanga Anush is a full-stack developer and Computer Science undergraduate in Sri Lanka, building EcoShift: edge-AI middleware that lightens a React UI before it stutters.">
+  <meta name="description" content="Vihanga Anush is a full-stack developer and Computer Science undergraduate in Sri Lanka, maker of EcoShift, an npm package that spots a struggling device in the browser and lightens the page.">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:title" content="Vihanga Anush · Full-stack developer">
-  <meta property="og:description" content="Full-stack developer working on edge AI. EcoShift, selected work and contact.">
+  <meta property="og:description" content="Maker of EcoShift: on-device AI that cut CPU energy by 26% in a controlled test. Selected work and contact.">
   <meta property="og:url" content="https://viha17.github.io/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://viha17.github.io/">
   <link rel="preload" href="fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230b0b0c'/%3E%3Ccircle cx='12' cy='16' r='3' fill='%23ecebe6'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%236a5cf6'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230b0b0c'/%3E%3Ccircle cx='12' cy='16' r='3' fill='%23ecebe6'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%239aa3ff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
   <header class="top">
     <a class="top__name" href="#top">Vihanga Anush <i></i><i></i></a>
     <span class="top__role">Full-stack developer · Edge AI</span>
-    <span class="top__status"><b></b>Building EcoShift</span>
+    <span class="top__status"><b></b>EcoShift is on npm</span>
     <nav class="top__nav" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#work">Work</a>
@@ -48,10 +48,10 @@
 
       <div class="hero__copy">
         <h1 id="hero-title" class="hero__title">Software that keeps up with the device it runs on.</h1>
-        <p class="hero__text">I'm Vihanga Anush, a full-stack developer and Computer Science undergraduate in Sri Lanka. Right now I'm building EcoShift: a model in the browser that lightens a React interface before it stutters.</p>
+        <p class="hero__text">I'm Vihanga Anush, a full-stack developer and Computer Science undergraduate in Sri Lanka. My final-year project, EcoShift, is a small model that notices when a device is struggling and lightens the page. It's now an npm package.</p>
         <div class="hero__cta">
           <a class="pill pill--accent" href="#contact">Let's talk</a>
-          <a class="link-arrow" href="#ecoshift">See the work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 5v7H5"/></svg></a>
+          <a class="link-arrow" href="#ecoshift">See EcoShift <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 5v7H5"/></svg></a>
         </div>
       </div>
     </section>
@@ -63,62 +63,78 @@
         <span class="row__note">Gampaha, Sri Lanka · BSc (Hons) Computer Science, University of Plymouth at NSBM</span>
       </div>
       <div class="about__body">
-        <p class="statement">Most of what I build lives under the interface: <strong>a model that notices a struggling device, the tools that collected its data, and a UI that steps down in time.</strong> I work across the stack too, from Flutter apps to ASP.NET back ends.</p>
+        <p class="statement">Most of what I build lives under the interface: <strong>a model that notices a struggling device, the tools that collected its data, and a UI that steps down in time.</strong> The rest of my week goes to point-of-sale systems for shops and restaurants.</p>
         <div class="about__mark" data-anchor aria-hidden="true"></div>
       </div>
-      <ul class="stats">
-        <li><canvas class="dotnum" data-value="1k+" role="img" aria-label="1,000+"></canvas><span class="stats__unit">daily transactions</span><p>on the restaurant POS I co-built</p></li>
-        <li><canvas class="dotnum" data-value="5" role="img" aria-label="5"></canvas><span class="stats__unit">stages</span><p>in the EcoShift pipeline, all built by me</p></li>
-        <li><canvas class="dotnum" data-value="4" role="img" aria-label="4"></canvas><span class="stats__unit">live demos</span><p>you can open right now</p></li>
-        <li><canvas class="dotnum" data-value="6" role="img" aria-label="6"></canvas><span class="stats__unit">languages</span><p>TypeScript, JavaScript, C#, Dart, Python, HTML/CSS</p></li>
-      </ul>
+      <div class="lately">
+        <h3 class="lately__title">Lately</h3>
+        <ol class="log">
+          <li><time datetime="2026-12-23">23 Dec</time><p><strong>Bite &amp; Go</strong> Connected the reservations and manager dashboard to their live APIs.</p></li>
+          <li><time datetime="2026-12-16">16 Dec</time><p><strong>Hardware store POS</strong> Shipped offline billing, cheque payments and customer credit.</p></li>
+          <li><time datetime="2026-12-12">12 Dec</time><p><strong>EcoShift</strong> Published version 0.1.0 on npm after an energy A/B test.</p></li>
+          <li><time datetime="2026-11-26">26 Nov</time><p><strong>Pulse</strong> Open-sourced my self-hosted uptime monitor.</p></li>
+        </ol>
+      </div>
     </section>
 
     <!-- EcoShift -->
     <section class="sec eco" id="ecoshift" data-theme="dark" data-shape="graph" aria-labelledby="eco-title">
       <div class="row">
         <h2 id="eco-title" class="row__label">EcoShift</h2>
-        <span class="row__note">Final-year project · 2026</span>
+        <span class="row__note">Final-year project · npm package · 2026</span>
       </div>
       <div class="eco__grid">
         <div class="eco__copy">
-          <p class="display">A React UI that lightens itself before it stutters.</p>
-          <p class="eco__text">EcoShift reads how hard the visitor's device is working, using an ONNX model that runs in the browser, and steps the interface down when pressure rises. I demo it on AegisNet, a cloud DDoS-monitoring dashboard, and I built every stage of the pipeline behind it.</p>
+          <p class="display">A web page that eases off when your device struggles.</p>
+          <p class="eco__text">EcoShift reads cheap signals in the browser and runs a tiny model once a second. When it says the processor is under pressure, your app switches to a lighter mode. Nothing leaves the device.</p>
+          <div class="install">
+            <code>npm install ecoshift onnxruntime-web</code>
+            <button type="button" data-copy="npm install ecoshift onnxruntime-web">Copy</button>
+          </div>
           <div class="eco__links">
             <a class="pill pill--accent" href="https://ecoshift-psi.vercel.app" target="_blank" rel="noopener">Open the live demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-            <a class="pill" href="https://ecoshift-recorder-v2.vercel.app" target="_blank" rel="noopener">Recorder v2</a>
+            <a class="pill" href="https://www.npmjs.com/package/ecoshift" target="_blank" rel="noopener">View on npm</a>
           </div>
         </div>
-        <div class="eco__graph" data-anchor aria-hidden="true"><span class="node" data-node="0">Recorder</span><span class="node" data-node="1">Engine</span><span class="node" data-node="2">Model</span><span class="node" data-node="3">Middleware</span><span class="node" data-node="4">Website</span></div>
+        <div class="eco__graph" data-anchor aria-hidden="true"><span class="node" data-node="0">Recorder</span><span class="node" data-node="1">Dataset</span><span class="node" data-node="2">Model</span><span class="node" data-node="3">Package</span><span class="node" data-node="4">A/B test</span></div>
       </div>
 
       <div class="stages" role="group" aria-label="EcoShift pipeline stages">
         <button class="stage" aria-pressed="true" data-stage="0">
           <span class="stage__n">01</span><span class="stage__name">Recorder</span>
-          <span class="stage__desc">Loads every CPU core with Web Workers, measures real downloads with Resource Timing, labels each second with PressureObserver.</span>
+          <span class="stage__desc">Loads every CPU core with Web Workers, measures real downloads, and labels each second with the browser's own pressure reading.</span>
         </button>
         <button class="stage" aria-pressed="false" data-stage="1">
-          <span class="stage__n">02</span><span class="stage__name">Engine</span>
-          <span class="stage__desc">Runs the recording sessions and gathers the signals into a training dataset.</span>
+          <span class="stage__n">02</span><span class="stage__name">Dataset</span>
+          <span class="stage__desc">18,340 labelled seconds from 60 recorded sessions on 6 different laptops.</span>
         </button>
         <button class="stage" aria-pressed="false" data-stage="2">
           <span class="stage__n">03</span><span class="stage__name">Model</span>
-          <span class="stage__desc">Predicts device pressure from those signals, shipped as an ONNX file small enough for the browser.</span>
+          <span class="stage__desc">Gradient-boosted trees reading 25 signals. 0.86 MB as ONNX, under 1 ms per prediction.</span>
         </button>
         <button class="stage" aria-pressed="false" data-stage="3">
-          <span class="stage__n">04</span><span class="stage__name">Middleware</span>
-          <span class="stage__desc">Runs the model client-side with ONNX Runtime Web and degrades the AegisNet dashboard as pressure rises.</span>
+          <span class="stage__n">04</span><span class="stage__name">Package</span>
+          <span class="stage__desc">Learns each device's calm level in its first 30 seconds, then decides every second. Ships with a React hook.</span>
         </button>
         <button class="stage" aria-pressed="false" data-stage="4">
-          <span class="stage__n">05</span><span class="stage__name">Website</span>
-          <span class="stage__desc">The SDK's landing page, built with Next.js and Framer Motion, with the demo embedded as a sandbox.</span>
+          <span class="stage__n">05</span><span class="stage__name">A/B test</span>
+          <span class="stage__desc">The same workload with EcoShift on, off, off, on, while the processor's energy is logged.</span>
         </button>
+      </div>
+
+      <div class="results">
+        <ul class="results__list">
+          <li><canvas class="dotnum" data-value="26%" role="img" aria-label="26%"></canvas><span class="results__unit">less CPU energy</span><p>measured with Intel RAPL</p></li>
+          <li><canvas class="dotnum" data-value="48%" role="img" aria-label="48%"></canvas><span class="results__unit">less CPU use</span><p>on the same workload</p></li>
+          <li><canvas class="dotnum" data-value="51%" role="img" aria-label="51%"></canvas><span class="results__unit">more frames</span><p>rendered by the page</p></li>
+        </ul>
+        <p class="results__note">From a controlled A/B test of a demo app with EcoShift on and off. On laptops it had never seen, the model caught 88% of high-pressure moments and was right 77% of the time overall. The middle level is its weakest.</p>
       </div>
 
       <div class="shots">
         <a class="shot shot--wide" href="https://ecoshift-psi.vercel.app" target="_blank" rel="noopener">
-          <img src="assets/ecoshift-demo.webp" width="1200" height="750" loading="lazy" alt="EcoShift running on the AegisNet dashboard: power metrics, a live sync map, a transaction ledger and the EcoShift DevTools panel showing the ONNX model and its input features">
-          <span>AegisNet dashboard with EcoShift DevTools open. The model's 25 input features are listed on the right.</span>
+          <img src="assets/ecoshift-demo.webp" width="1200" height="750" loading="lazy" alt="EcoShift running on a live analytics dashboard with power metrics, a sync map and a transaction ledger">
+          <span>The live demo: a busy analytics dashboard. Raise the workload and watch EcoShift react.</span>
         </a>
         <a class="shot" href="https://ecoshift-recorder-v2.vercel.app" target="_blank" rel="noopener">
           <img src="assets/recorder.webp" width="1000" height="640" loading="lazy" alt="EcoShift Recorder v2 showing FPS, memory, DOM elements, measured network, event-loop lag and the current pressure label">
@@ -131,71 +147,70 @@
     <section class="sec work" id="work" data-theme="light" data-shape="field" aria-labelledby="work-title">
       <div class="row">
         <h2 id="work-title" class="row__label">Selected work</h2>
-        <span class="row__note">Client, team, coursework and side projects</span>
+        <span class="row__note">2025 – 2026</span>
       </div>
 
       <ol class="projects">
         <li class="project">
-          <span class="project__n">Team · client</span>
-          <h3 class="project__title">NIMAKA Foods POS</h3>
+          <span class="project__n">Client</span>
+          <div class="project__head">
+            <h3 class="project__title">NIMAKA Foods</h3>
+          </div>
           <div class="project__mark" data-mark="receipt" aria-hidden="true"></div>
           <div class="project__meta">
-            <span>Next.js · React · TypeScript · Supabase · Express · 2026</span>
-            <p>A restaurant management system and point of sale, built with Varg Solutions for a business processing 1,000+ transactions a day. Concurrency-safe orders, real-time inventory and financial reporting, automated receipts. I'm the top contributor to its codebase.</p>
-            <span class="project__private">Client project, private repo</span>
-          </div>
-        </li>
-        <li class="project">
-          <span class="project__n">Mobile app</span>
-          <h3 class="project__title">Open-Scout</h3>
-          <div class="project__mark" data-mark="scout" aria-hidden="true"></div>
-          <div class="project__meta">
-            <span>Flutter · Dart · BLoC/Cubit · Dio · 2026</span>
-            <p>A local-first app for getting into open source. It tracks your own developer stats and scouts "good first issue" tasks from the GitHub REST API, with GitHub OAuth sign-in.</p>
+            <span>Next.js · TypeScript · Supabase · Express</span>
+            <p>A restaurant management system and point of sale, built with Varg Solutions for a business handling 1,000+ transactions a day. Concurrency-safe orders, real-time stock and financial reports, automated receipts. I'm the top contributor to the code.</p>
             <span class="project__private">Private repo</span>
           </div>
         </li>
         <li class="project">
-          <span class="project__n">Web app</span>
-          <h3 class="project__title">Blind Match PAS</h3>
-          <div class="project__mark" data-mark="match" aria-hidden="true"></div>
+          <span class="project__n">Open source</span>
+          <div class="project__head">
+            <h3 class="project__title">Pulse</h3>
+          </div>
+          <div class="project__mark" data-mark="pulse" aria-hidden="true"></div>
           <div class="project__meta">
-            <span>ASP.NET Core MVC · C# · EF Core · 2026</span>
-            <p>A project allocation system: students submit proposals, supervisors are matched by research area within their quotas, then both sides get messaging and milestones.</p>
-            <a class="link-arrow" href="https://github.com/Viha17/Blind-Mathces-PAS" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+            <span>Next.js · BullMQ · Redis · PostgreSQL · Docker</span>
+            <p>Self-hosted uptime monitoring. It checks sites as often as every 20 seconds, waits for repeated failures so one blip doesn't wake anyone, alerts Discord or Slack, and gives users a public status page.</p>
+            <a class="link-arrow" href="https://github.com/Viha17/pulse-monitor" target="_blank" rel="noopener">Read the code <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
           </div>
         </li>
         <li class="project">
-          <span class="project__n">Desktop app</span>
-          <h3 class="project__title">SmartEdu System</h3>
-          <div class="project__mark" data-mark="cap" aria-hidden="true"></div>
+          <span class="project__n">Team</span>
+          <div class="project__head">
+            <h3 class="project__title">Hardware POS</h3>
+          </div>
+          <div class="project__mark" data-mark="barcode" aria-hidden="true"></div>
           <div class="project__meta">
-            <span>C# · WinForms · SQL Server · 2025</span>
-            <p>A desktop student management system, later extended with a chatbot.</p>
+            <span>React · TypeScript · Supabase · Dexie · PWA</span>
+            <p>A till and back office for a hardware store. I built the billing: sales, returns, receipts, cheques and customer credit. If the internet drops, bills are saved on the PC and sent when it returns.</p>
             <span class="project__private">Private repo</span>
           </div>
         </li>
         <li class="project">
-          <span class="project__n">Group project</span>
-          <h3 class="project__title">MindLink</h3>
-          <div class="project__mark" data-mark="phone" aria-hidden="true"></div>
-          <div class="project__meta">
-            <span>Flutter · Lead mobile developer · 2025</span>
-            <p>A cross-platform learning app meant to pull teenagers away from social-media addiction. I led the mobile build: secure communication, responsive UI and state management tuned for Android and iOS.</p>
-            <a class="link-arrow" href="https://github.com/Viha17/MindLink---Group-Project" target="_blank" rel="noopener">Repo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+          <span class="project__n">Coursework</span>
+          <div class="project__head">
+            <h3 class="project__title">Bite &amp; Go</h3>
+            <img class="project__shot" src="assets/bite-and-go.webp" width="1072" height="612" loading="lazy" alt="The Bite and Go booking page: a 3D restaurant floor where guests choose a table">
           </div>
-        </li>
-        <li class="project">
-          <span class="project__n">Web app</span>
-          <h3 class="project__title">SDTP-02</h3>
-          <div class="project__mark" data-mark="server" aria-hidden="true"></div>
+          <div class="project__mark" data-mark="table" aria-hidden="true"></div>
           <div class="project__meta">
-            <span>Node.js · Express · 2026</span>
-            <p>A Node and Express web app built for a university team module.</p>
-            <a class="link-arrow" href="https://github.com/Viha17/SDTP-02" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+            <span>React · Three.js · Node.js · MongoDB · Socket.IO</span>
+            <p>A restaurant ordering system by a team of five. My part is reservations, the manager's dashboard and CI/CD. Guests pick their table in a 3D model of the room.</p>
+            <span class="project__private">In progress</span>
           </div>
         </li>
       </ol>
+
+      <div class="more">
+        <h3 class="more__title">Earlier</h3>
+        <ul class="more__list">
+          <li><strong>Open-Scout</strong><span>Finds "good first issue" tasks on GitHub for your stack</span><span class="more__stack">Flutter · BLoC</span><span class="project__private">Private</span></li>
+          <li><strong>Blind Match PAS</strong><span>Matches student projects to supervisors by research area</span><span class="more__stack">ASP.NET Core · EF Core</span><a class="link-arrow" href="https://github.com/Viha17/Blind-Mathces-PAS" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><strong>MindLink</strong><span>Learning app against social-media addiction. I led the mobile build</span><span class="more__stack">Flutter</span><a class="link-arrow" href="https://github.com/Viha17/MindLink---Group-Project" target="_blank" rel="noopener">Repo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li>
+          <li><strong>SmartEdu</strong><span>Desktop student management with a chatbot</span><span class="more__stack">C# · SQL Server</span><span class="project__private">Private</span></li>
+        </ul>
+      </div>
 
       <p class="early">Where it started, November 2024:
         <a href="https://viha17.github.io/SnakeGame.github.io/" target="_blank" rel="noopener">Snake game</a>,
@@ -212,11 +227,11 @@
       </div>
       <div class="tools">
         <div class="tool"><h3>Languages</h3><p>TypeScript, JavaScript, C#, Dart, Python, HTML, CSS</p></div>
-        <div class="tool"><h3>Front end</h3><p>React, Next.js, Vite, Tailwind CSS, Framer Motion</p></div>
-        <div class="tool"><h3>Back end &amp; data</h3><p>Supabase (PostgreSQL), Firebase, ASP.NET Core MVC, Entity Framework Core, Node.js, Express, SQL Server</p></div>
-        <div class="tool"><h3>Mobile &amp; desktop</h3><p>Flutter with BLoC/Cubit, Windows Forms, Tkinter</p></div>
-        <div class="tool"><h3>AI &amp; the browser</h3><p>ONNX Runtime Web, Gemini API, Web Workers, PressureObserver, Performance APIs</p></div>
-        <div class="tool"><h3>Practices &amp; tools</h3><p>Clean Architecture, OAuth, Git, GitHub, Vercel, Chrome DevTools</p></div>
+        <div class="tool"><h3>Front end</h3><p>React, Next.js, Tailwind CSS, Three.js, Framer Motion</p></div>
+        <div class="tool"><h3>Back end &amp; data</h3><p>Node.js, Express, PostgreSQL, Supabase, Redis, MongoDB, ASP.NET Core, SQL Server</p></div>
+        <div class="tool"><h3>Mobile &amp; desktop</h3><p>Flutter with BLoC/Cubit, offline-first PWAs, Windows Forms</p></div>
+        <div class="tool"><h3>AI &amp; the browser</h3><p>scikit-learn, ONNX Runtime Web, Gemini API, Web Workers, Performance APIs</p></div>
+        <div class="tool"><h3>Practices &amp; tools</h3><p>Docker, GitHub Actions, Git, npm publishing, Vercel</p></div>
       </div>
       <p class="toolkit__next">Next on the list: IoT and cloud computing.</p>
     </section>
@@ -237,7 +252,7 @@
       <div class="contact__pills">
         <span class="pill pill--split">
           <a href="mailto:anushvihanga17@gmail.com">anushvihanga17@gmail.com</a>
-          <button type="button" id="copy-email" data-email="anushvihanga17@gmail.com">Copy</button>
+          <button type="button" data-copy="anushvihanga17@gmail.com">Copy</button>
         </span>
         <a class="pill" href="https://www.linkedin.com/in/vihanga-anush-2b68a8312/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="pill" href="https://github.com/Viha17" target="_blank" rel="noopener">GitHub</a>

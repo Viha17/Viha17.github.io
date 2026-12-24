@@ -21,17 +21,11 @@
   const grp = new Int8Array(N); // -1 none, >=0 graph node index
   const alpha = new Float32Array(N);
 
-  // per-shape local data
-  const sphere = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
-    sphere[i * 3] = Math.cos(th) * r; sphere[i * 3 + 1] = y; sphere[i * 3 + 2] = Math.sin(th) * r;
-  }
   const jitter = new Float32Array(N * 2).map(() => Math.random() - 0.5);
   const phase = new Float32Array(N).map(() => Math.random() * TAU);
 
   let graphPts = null, graphBox = { w: 0, h: 0 };
-  let shape = "orb", anchorEl = null, theme = "dark";
+  let shape = "none", anchorEl = null, theme = "dark";
   let colorMix = 0, colorTarget = 0; // 0 = light particles (dark ground), 1 = ink particles
   let activeNode = 0;
   const pointer = { x: -9999, y: -9999 };
@@ -54,22 +48,10 @@
     }
   }
 
-  /* ---- text sampling for graph labels ---- */
+  /* ---- offscreen canvas for sampling the dot-matrix numerals ---- */
   const off = document.createElement("canvas");
   const octx = off.getContext("2d", { willReadFrequently: true });
-  function sampleText(text, size, step) {
-    octx.font = `600 ${size}px "General Sans", sans-serif`;
-    const tw = Math.ceil(octx.measureText(text).width) + 4, th = Math.ceil(size * 1.3);
-    off.width = tw; off.height = th;
-    octx.font = `600 ${size}px "General Sans", sans-serif`;
-    octx.fillStyle = "#fff"; octx.textBaseline = "middle";
-    octx.fillText(text, 2, th / 2);
-    const d = octx.getImageData(0, 0, tw, th).data, pts = [];
-    for (let y = 0; y < th; y += step) for (let x = 0; x < tw; x += step) if (d[(y * tw + x) * 4 + 3] > 120) pts.push([x - tw / 2, y - th / 2]);
-    return pts;
-  }
-
-  const NODES = ["Recorder", "Engine", "Model", "Middleware", "Website"];
+  const NODES = ["Recorder", "Dataset", "Model", "Package", "A/B test"];
   const nodeEls = $$(".eco__graph .node");
   function buildGraph(w, h) {
     const narrow = w < 520;
@@ -81,7 +63,7 @@
       const el = nodeEls[i];
       el.style.left = `${x}px`; el.style.top = `${y}px`;
       const bw = el.offsetWidth + (narrow ? 30 : 40), bh = el.offsetHeight + (narrow ? 22 : 28);
-      return { x, y, bw, bh, text: [] };
+      return { x, y, bw, bh };
     });
     const pts = []; // [x, y, group]
     nodes.forEach((n, gi) => {
@@ -96,7 +78,6 @@
         else { s -= straight; const a = Math.PI / 2 + s / r; x = -straight / 2 + Math.cos(a) * r; y = Math.sin(a) * r; }
         pts.push([n.x + x, n.y + y, gi]);
       }
-      n.text.forEach(([x, y]) => pts.push([n.x + x, n.y + y, gi]));
     });
     // edges
     for (let i = 0; i < nodes.length - 1; i++) {
@@ -112,21 +93,22 @@
 
   /* ---- hero device: a laptop with a dashboard, detail ranked so it can be shed ---- */
   let devicePts = null, deviceBox = { w: 0, h: 0 };
-  function buildDevice(w, h) {
+  function buildDevice(w, h, q = 1) { // q widens the spacing until the drawing fits the particle budget
     const pts = []; // [x, y, priority] 0 = outline (never shed), 1 = layout, 2 = detail
-    const sw = Math.min(w * 0.8, h * 1.2), sh = sw * 0.6;
+    const sw = Math.min(w * 0.84, h * (mobile() ? 1.25 : 1.5)), sh = sw * 0.6;
     const x0 = (w - sw) / 2, y0 = (h - sh) / 2 - sh * 0.06;
-    const rect = (x, y, rw, rh, step, pr) => {
+    const rect = (x, y, rw, rh, gap, pr) => {
+      const step = gap * q;
       for (let s = 0; s < rw; s += step) { pts.push([x + s, y, pr]); pts.push([x + s, y + rh, pr]); }
       for (let s = 0; s < rh; s += step) { pts.push([x, y + s, pr]); pts.push([x + rw, y + s, pr]); }
     };
-    const fill = (x, y, rw, rh, step, pr) => { for (let yy = y; yy < y + rh; yy += step) for (let xx = x; xx < x + rw; xx += step) pts.push([xx, yy, pr]); };
+    const fill = (x, y, rw, rh, gap, pr) => { const step = gap * q; for (let yy = y; yy < y + rh; yy += step) for (let xx = x; xx < x + rw; xx += step) pts.push([xx, yy, pr]); };
     rect(x0, y0, sw, sh, 3.2, 0); // lid
     rect(x0 + 10, y0 + 10, sw - 20, sh - 20, 7, 1); // bezel
     // base
     const bw = sw * 1.16, bx = (w - bw) / 2, by = y0 + sh + 4;
-    for (let s = 0; s < bw; s += 2.6) pts.push([bx + s, by + 8, 0]);
-    for (let s = 0; s < sw; s += 3) pts.push([x0 + s, by, 1]);
+    for (let s = 0; s < bw; s += 2.6 * q) pts.push([bx + s, by + 8, 0]);
+    for (let s = 0; s < sw; s += 3 * q) pts.push([x0 + s, by, 1]);
     // dashboard inside the screen
     const ix = x0 + 22, iy = y0 + 22, iw = sw - 44, ih = sh - 44;
     fill(ix, iy, iw, 6, 5, 1); // top bar
@@ -138,8 +120,9 @@
     // chart panel with a line
     const py = iy + 26 + ih * 0.28, ph = ih - (py - iy);
     rect(cx, py, cw, ph, 4, 1);
-    for (let s = 0; s < cw - 16; s += 2.2) pts.push([cx + 8 + s, py + ph * 0.55 + Math.sin(s * 0.035) * ph * 0.22 + Math.sin(s * 0.11) * ph * 0.06, 2]);
+    for (let s = 0; s < cw - 16; s += 2.2 * q) pts.push([cx + 8 + s, py + ph * 0.55 + Math.sin(s * 0.035) * ph * 0.22 + Math.sin(s * 0.11) * ph * 0.06, 2]);
     fill(cx + 8, py + 10, cw - 16, ph - 20, 12, 2);
+    if (pts.length > N * 0.96 && q < 4) return buildDevice(w, h, q * 1.08);
     return pts.sort((a, b) => a[2] - b[2]);
   }
 
@@ -162,7 +145,7 @@
   /* ---- pressure level: frame timing, plus PressureObserver where supported ---- */
   const LEVELS = ["nominal", "fair", "serious", "critical"];
   const KEEP = [[1, 1, 1], [1, 1, 0.45], [1, 0.55, 0], [1, 0.15, 0]];
-  let level = 0, frameLevel = 0, observerLevel = 0, ema = 16.7, lastT = 0, lastLevelChange = 0;
+  let level = 0, frameLevel = 0, observerLevel = 0, ema = 16.7, lastT = 0, lastLevelChange = 0, reported = false;
   const levelEl = $("[data-level]"), levelDot = $("[data-level-dot]");
   const LEVEL_TEXT = ["Your device: nominal, full detail", "Your device: fair, shedding detail", "Your device: serious, layout only", "Your device: critical, outline only"];
   if ("PressureObserver" in window) {
@@ -172,12 +155,12 @@
     } catch (e) { /* unsupported */ }
   }
   function updateLevel(t) {
-    if (lastT) ema += ((t - lastT) - ema) * 0.05;
+    if (lastT && t - lastT < 250) ema += ((t - lastT) - ema) * 0.05; // longer gaps mean a hidden tab, not a slow device
     lastT = t;
     frameLevel = ema > 40 ? 3 : ema > 28 ? 2 : ema > 21 ? 1 : 0;
     const want = Math.max(frameLevel, observerLevel);
-    if (want !== level && t - lastLevelChange > 1200) {
-      level = want; lastLevelChange = t;
+    if ((want !== level || !reported) && t - lastLevelChange > 1200) {
+      level = want; lastLevelChange = t; reported = true;
       if (levelEl) levelEl.textContent = mobile() ? LEVEL_TEXT[level].replace("Your device: ", "Device: ") : LEVEL_TEXT[level];
       if (levelDot) levelDot.dataset.level = level;
     }
@@ -199,11 +182,9 @@
         [2.6, 3.8, 5, 6.2].forEach((y, i) => line(3 * u, y * u, (i === 3 ? 5 : 7) * u, y * u, 3));
         line(5.6 * u, 7.4 * u, 7 * u, 7.4 * u, 2); break;
       }
-      case "scout": { arc(4.2 * u, 4.2 * u, 2.8 * u); arc(4.2 * u, 4.2 * u, 1.6 * u, Math.PI * 1.1, Math.PI * 1.6, 3); line(6.3 * u, 6.3 * u, 9 * u, 9 * u, 2); line(6.6 * u, 6 * u, 9.3 * u, 8.7 * u, 2); break; }
-      case "match": { arc(3.5 * u, 5 * u, 2.4 * u); arc(6.5 * u, 5 * u, 2.4 * u); arc(3.5 * u, 4.2 * u, 0.7 * u); arc(6.5 * u, 4.2 * u, 0.7 * u); arc(3.5 * u, 6.6 * u, 1.1 * u, Math.PI * 1.05, Math.PI * 1.95, 2.6); arc(6.5 * u, 6.6 * u, 1.1 * u, Math.PI * 1.05, Math.PI * 1.95, 2.6); break; }
-      case "cap": { line(5 * u, 2 * u, 9.4 * u, 4 * u); line(9.4 * u, 4 * u, 5 * u, 6 * u); line(5 * u, 6 * u, 0.6 * u, 4 * u); line(0.6 * u, 4 * u, 5 * u, 2 * u); line(2.6 * u, 5 * u, 2.6 * u, 7.6 * u); line(7.4 * u, 5 * u, 7.4 * u, 7.6 * u); arc(5 * u, 7.6 * u, 2.4 * u, 0, Math.PI, 2.6); line(9.4 * u, 4 * u, 9.4 * u, 7 * u, 2); arc(9.4 * u, 7.3 * u, 0.3 * u); break; }
-      case "phone": { box(3 * u, 0.8 * u, 4 * u, 8.4 * u, 2.4); line(4.4 * u, 1.6 * u, 5.6 * u, 1.6 * u, 2); arc(5 * u, 8.4 * u, 0.35 * u); for (let y = 3; y <= 6.6; y += 1.2) line(3.7 * u, y * u, (y % 2.4 < 1 ? 6.3 : 5.3) * u, y * u, 3); break; }
-      case "server": { [1.2, 4.1, 7].forEach((y) => { box(1.6 * u, y * u, 6.8 * u, 2.2 * u, 2.4); arc(2.8 * u, (y + 1.1) * u, 0.35 * u); line(5 * u, (y + 1.1) * u, 7.4 * u, (y + 1.1) * u, 3); }); break; }
+      case "pulse": { box(0.6 * u, 1.6 * u, 8.8 * u, 6.8 * u, 2.6); const q = [[1.4, 5.2], [3.2, 5.2], [4, 3], [5.2, 7.2], [6.1, 4.4], [6.7, 5.2], [8.6, 5.2]]; for (let k = 1; k < q.length; k++) line(q[k - 1][0] * u, q[k - 1][1] * u, q[k][0] * u, q[k][1] * u, 1.8); break; }
+      case "barcode": { [[1, 0.5], [2, 0.2], [2.8, 0.7], [4.1, 0.2], [4.9, 0.5], [6, 0.2], [6.8, 0.7], [8, 0.3], [8.8, 0.2]].forEach(([x, bw]) => { for (let k = 0; k <= bw * u; k += 2.4) line(x * u + k, 2 * u, x * u + k, 7 * u, 2.4); }); line(u, 8 * u, 9 * u, 8 * u, 4); break; }
+      case "table": { arc(5 * u, 5 * u, 2.4 * u); arc(5 * u, 5 * u, 1.3 * u, 0, TAU, 3); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; arc(5 * u + Math.cos(a) * 3.7 * u, 5 * u + Math.sin(a) * 3.7 * u, 0.8 * u); } break; }
     }
     return p;
   }
@@ -247,27 +228,6 @@
           grp[i] = -1;
           if (i < M) { tx[i] = r.left + chipPts[i][0]; ty[i] = r.top + chipPts[i][1]; ta[i] = 0.85; }
           else { ta[i] = 0; }
-        }
-        break;
-      }
-      case "orb":
-      case "mini": {
-        const big = shape === "orb";
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        const rad = Math.min(r.width, r.height) * (big ? 0.42 : 0.4);
-        const rot = reduce ? 0.6 : t * 0.00012, tilt = 0.38;
-        const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
-        const every = big ? 1 : Math.ceil(N / 900);
-        for (let i = 0; i < N; i++) {
-          if (i % every) { ta[i] = 0; continue; }
-          let x = sphere[i * 3], y = sphere[i * 3 + 1], z = sphere[i * 3 + 2];
-          const x1 = x * cr + z * sr, z1 = -x * sr + z * cr;
-          const y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-          const breathe = big ? 1 + Math.sin(t * 0.0009 + phase[i]) * 0.025 : 1;
-          tx[i] = cx + x1 * rad * breathe + jitter[i * 2] * (big ? 10 : 4);
-          ty[i] = cy + y1 * rad * breathe + jitter[i * 2 + 1] * (big ? 10 : 4);
-          ta[i] = 0.25 + (z2 + 1) * 0.37;
-          grp[i] = -1;
         }
         break;
       }
@@ -331,7 +291,7 @@
       default: // none: fade where they are
         for (let i = 0; i < N; i++) { tx[i] = P[i * 6]; ty[i] = P[i * 6 + 1] - 0.3; ta[i] = 0; grp[i] = -1; }
     }
-    if (!isDark && !["mini", "chip", "field"].includes(shape)) for (let i = 0; i < N; i++) ta[i] = 0;
+    if (!isDark && !["chip", "field"].includes(shape)) for (let i = 0; i < N; i++) ta[i] = 0;
   }
 
   // colour buckets
@@ -347,7 +307,7 @@
 
     ctx.clearRect(0, 0, W, H);
     buckets.forEach((b) => (b.length = 0));
-    const repel = shape === "orb";
+    const repel = shape === "device";
     for (let i = 0; i < N; i++) {
       const o = i * 6;
       let x = P[o], y = P[o + 1], vx = P[o + 2], vy = P[o + 3];
@@ -508,19 +468,18 @@
     }
   }
   const dotnums = $$(".dotnum");
-  function renderDots(p) { dotnums.forEach((cv) => drawDotNum(cv, p)); }
-  const startDots = () => {
-    if (reduce) return renderDots(1);
+  const revealDots = (cv) => {
     const t0 = performance.now();
-    const step = (t) => { const p = Math.min(1, (t - t0) / 1100); renderDots(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(step); };
+    const step = (t) => { const p = Math.min(1, (t - t0) / 1100); drawDotNum(cv, 1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    renderDots(0);
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { startDots(); io.disconnect(); } }, { threshold: 0.4 });
-    io.observe($(".stats"));
+    dotnums.forEach((cv) => drawDotNum(cv));
+    if (reduce) return;
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); revealDots(en.target); } }), { threshold: 0.6 });
+    dotnums.forEach((cv) => io.observe(cv));
   });
-  window.addEventListener("resize", () => renderDots(1));
+  window.addEventListener("resize", () => dotnums.forEach((cv) => drawDotNum(cv)));
 
   /* =========================================================
      Clock (Asia/Colombo) and offset to London
@@ -545,14 +504,13 @@
   tick(); setInterval(tick, 15000);
 
   /* =========================================================
-     Copy email
+     Copy buttons
      ========================================================= */
-  const copy = $("#copy-email");
-  copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(copy.dataset.email); copy.textContent = "Copied"; }
-    catch { copy.textContent = "Select and copy"; }
-    setTimeout(() => (copy.textContent = "Copy"), 2000);
-  });
+  $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select and copy"; }
+    setTimeout(() => (btn.textContent = "Copy"), 2000);
+  }));
 })();
 
 /* Top bar: hide while scrolling down, return on scroll up or near the top */
